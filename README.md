@@ -18,12 +18,16 @@ A Retrieval-Augmented Generation (RAG) chatbot that answers customer queries by 
 
 ![RAG pipeline architecture](doc/architecture.png)
 
+## Presentation
+
+[file:///C:/Users/chris/Downloads/Intelligent%20Bank%20Bot%20Solutions%20Overview.pdf ](https://drive.google.com/file/d/10EILreTGMIYi5ZwhzsWr2q1pyAbPIf06/view?usp=drive_link) 
+
 ## 🔑 Key Features
 
 - **Multilingual Semantic Search**: Uses sentence-transformers such as `paraphrase-multilingual-MiniLM-L12-v2` (a sentence-transformer embedding model) so retrieval works across languages natively, not just English.
 - **Dual-Layer Guardrails**:
-  - **Semantic Cache**: Instant 0ms duplicate answer lookups using cosine similarity thresholds (≥ 0.95). [For BankingBotVersion2]
-  - **Distance Cutoff**: Automated out-of-bounds short-circuiting that filters off-topic input before it ever reaches the LLM, saving both latency and API cost. [For BankingBotVersion2]
+  - **Semantic Cache**: Instant 0ms duplicate answer lookups using cosine similarity thresholds (≥ 0.95). [For branch BankingBotVersion2]
+  - **Distance Cutoff**: Automated out-of-bounds short-circuiting that filters off-topic input before it ever reaches the LLM, saving both latency and API cost. [For branch BankingBotVersion2]
 - **Persistent SQLite Tracking**: Thread-safe state tracking that manages both rolling conversation history and stateful user profiles (e.g., preferred account tracking).
 - **Structured LLM Processing**: Seamless integration of Gemini (`llama 3.2`) with enforced JSON schema compliance, so responses are always machine-parseable rather than freeform text.
 - **Secure API Design**: Protected FastAPI endpoints requiring signed, cryptographically valid Bearer JWTs for all operations.
@@ -37,6 +41,8 @@ A Retrieval-Augmented Generation (RAG) chatbot that answers customer queries by 
 | Models | llama 3.2 (`ChatOllama`), SentenceTransformers (MiniLM-L12) |
 | Database & Memory | SQLite, SQLAlchemy |
 | Security & Language | PyJWT (HS256), langdetect |
+| User Interface | React |
+| Libraries | PyPDF2 |
 
 ## 📁 Repository Structure
 
@@ -136,5 +142,5 @@ Returns a securely signed, anonymous guest authentication JWT token so the syste
 
 ## 🛡️ Integrated Guardrails & Fallbacks
 
-- **Financial harm and ambiguity guard**: If the internal validation framework flags an execution turn with a confidence score below 0.2, the response is intercepted and replaced with a deterministic risk-warning message rather than surfacing a low-confidence answer.
+- **Financial harm and ambiguity guard**: If the internal vaglidation framework flags an execution turn with a confidence score below 0.2, the response is intercepted and replaced with a deterministic risk-warning message rather than surfacing a low-confidence answer.
 - **Out-of-bounds interception**: If a user submits input completely unrelated to banking (e.g., general cooking tips), the query's vector distance trips above `IRRELEVANT_QUERY_DISTANCE_THRESHOLD` (set to 1.0), cleanly returning an immediate out-of-bounds fallback message without incurring unnecessary execution overhead or cloud token costs.
